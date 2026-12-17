@@ -57,6 +57,6 @@ booking-lapangan-olahraga/
                             ![Halaman Utama](images/screenshot-booking.jpg)
 
                             ### Tampilan Smartphone
-                            ![Halaman Utama](images/imagesscreenshot-mobile.jpg)
+                            ![Halaman Utama](images/screenshot-mobile.jpg)
 
                             
