@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arena Sporta - Booking Lapangan Olahraga Online</title>
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- HEADER & NAVIGASI (HTML Semantik) -->
+  <header id="beranda">
+    <div class="container header-content">
+      <div class="brand">
+        <h1>Arena Sporta</h1>
+        <p class="tagline">Sistem Booking Lapangan Olahraga Cepat & Mudah</p>
+      </div>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#daftar-lapangan">Lapangan & Jadwal</a></li>
+          <li><a href="#form-booking">Pesan Lapangan</a></li>
+          <li><a href="#daftar-pesanan">Daftar Booking</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="container">
+
+    <!-- SECTION 1: HERO / PENGANTAR -->
+    <section class="hero">
+      <div class="hero-text">
+        <h2>Pesan Lapangan Olahraga Favoritmu Tanpa Antre</h2>
+        <p>
+          Pilih lapangan Futsal, Bulu Tangkis, Basket, hingga Mini Soccer dengan fasilitas lengkap,
+          harga transparan, dan konfirmasi jadwal secara langsung.
+        </p>
+        <div class="hero-actions">
+          <a href="#form-booking" class="btn btn-primary">Booking Sekarang</a>
+          <button type="button" id="btn-toggle-promo" class="btn btn-outline">Lihat Info Promo</button>
+        </div>
+      </div>
+
+      <!-- ASIDE: Informasi Tambahan (Promo & Jam Operasional) -->
+      <aside id="box-promo" class="promo-box">
+        <h3>Promo & Jam Operasional</h3>
+        <ul>
+          <li><strong>Diskon 10%</strong> otomatis untuk pemesanan durasi <strong>3 jam atau lebih</strong>.</li>
+          <li><strong>Jam Buka:</strong> Setiap hari, 07:00 – 23:00 WIB.</li>
+          <li><strong>Lokasi:</strong> Jl. Raya Serang - Jakarta, Kota Serang, Banten.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- SECTION 2: DAFTAR LAPANGAN (DIMUAT VIA AJAX JSON) -->
+    <section id="daftar-lapangan" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Daftar Lapangan & Fasilitas</h2>
+          <p>Data lapangan di bawah ini dimuat secara dinamis dari file JSON menggunakan AJAX.</p>
+        </div>
+        <div class="ajax-controls">
+          <select id="filter-jenis" aria-label="Filter Jenis Olahraga">
+            <option value="Semua">Semua Jenis Olahraga</option>
+            <option value="Futsal">Futsal</option>
+            <option value="Bulu Tangkis">Bulu Tangkis</option>
+            <option value="Basket">Basket</option>
+            <option value="Mini Soccer">Mini Soccer</option>
+          </select>
+          <button type="button" id="btn-muat-ulang" class="btn btn-secondary">Muat Ulang Data (AJAX)</button>
+        </div>
+      </div>
+
+      <!-- Status Pesan AJAX (Loading / Berhasil / Error) -->
+      <div id="ajax-status" class="status-banner" role="status"></div>
+
+      <!-- Container Kartu Lapangan (<article> akan di-render di sini via JS/jQuery) -->
+      <div id="grid-lapangan" class="lapangan-grid"></div>
+    </section>
+
+    <!-- SECTION 3: FORMULIR PEMESANAN & VALIDASI -->
+    <section id="form-booking" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Formulir Booking Lapangan</h2>
+          <p>Lengkapi data di bawah ini. Kolom bertanda <span class="required">*</span> wajib diisi.</p>
+        </div>
+      </div>
+
+      <!-- Notifikasi Sukses / Error Form -->
+      <div id="form-notifikasi" class="alert-box" style="display: none;"></div>
+
+      <form id="bookingForm" class="booking-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="namaPemesan">Nama Lengkap <span class="required">*</span></label>
+            <input type="text" id="namaPemesan" name="namaPemesan" placeholder="Contoh: Syahrul Fahmi">
+            <small class="error-msg" id="err-nama"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="emailPemesan">Alamat Email <span class="required">*</span></label>
+            <input type="email" id="emailPemesan" name="emailPemesan" placeholder="Contoh: nama@email.com">
+            <small class="error-msg" id="err-email"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="noTelepon">Nomor Telepon / WhatsApp <span class="required">*</span></label>
+            <input type="tel" id="noTelepon" name="noTelepon" placeholder="Contoh: 081234567890">
+            <small class="error-msg" id="err-telepon"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="pilihLapangan">Pilih Lapangan <span class="required">*</span></label>
+            <select id="pilihLapangan" name="pilihLapangan">
+              <option value="">-- Pilih Lapangan --</option>
+              <!-- Opsi akan diisi otomatis dari data JSON -->
+            </select>
+            <small class="error-msg" id="err-lapangan"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="tanggalMain">Tanggal Main <span class="required">*</span></label>
+            <input type="date" id="tanggalMain" name="tanggalMain">
+            <small class="error-msg" id="err-tanggal"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="jamMulai">Jam Mulai <span class="required">*</span></label>
+            <select id="jamMulai" name="jamMulai">
+              <option value="">-- Pilih Jam --</option>
+              <option value="07:00">07:00 WIB</option>
+              <option value="08:00">08:00 WIB</option>
+              <option value="09:00">09:00 WIB</option>
+              <option value="10:00">10:00 WIB</option>
+              <option value="13:00">13:00 WIB</option>
+              <option value="15:00">15:00 WIB</option>
+              <option value="16:00">16:00 WIB</option>
+              <option value="18:00">18:00 WIB</option>
+              <option value="19:00">19:00 WIB</option>
+              <option value="20:00">20:00 WIB</option>
+              <option value="21:00">21:00 WIB</option>
+            </select>
+            <small class="error-msg" id="err-jam"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="durasiMain">Durasi Sewa (Jam) <span class="required">*</span></label>
+            <input type="number" id="durasiMain" name="durasiMain" min="1" max="8" value="1">
+            <small class="error-msg" id="err-durasi"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="catatan">Catatan Tambahan (Opsional)</label>
+            <input type="text" id="catatan" name="catatan" placeholder="Contoh: Pinjam rompi / bola futsal">
+          </div>
+        </div>
+
+        <!-- Ringkasan Estimasi Biaya Real-Time (Manipulasi DOM) -->
+        <div class="price-summary">
+          <div>
+            <span>Estimasi Total Biaya:</span>
+            <strong id="estimasiBiaya">Rp 0</strong>
+          </div>
+          <small id="infoDiskon" class="diskon-badge"></small>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Konfirmasi Booking</button>
+          <button type="reset" id="btn-reset" class="btn btn-secondary">Reset Formulir</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SECTION 4: DAFTAR & PENGELOLAAN DATA BOOKING -->
+    <section id="daftar-pesanan" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Daftar Pesanan Booking</h2>
+          <p>Data tersimpan secara lokal di browser menggunakan Array dan <code>localStorage</code>.</p>
+        </div>
+        <div class="table-controls">
+          <input type="text" id="cariBooking" placeholder="Cari nama pemesan atau lapangan...">
+          <button type="button" id="btn-hapus-semua" class="btn btn-danger">Hapus Semua</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="booking-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Pemesan</th>
+              <th>Kontak</th>
+              <th>Lapangan</th>
+              <th>Jadwal & Durasi</th>
+              <th>Total Biaya</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelBodyBooking">
+            <!-- Baris data akan diisi melalui JavaScript / jQuery -->
+          </tbody>
+        </table>
+      </div>
+      <p id="totalPesananInfo" class="table-footer-info">Total pesanan: 0</p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (HTML Semantik) -->
+  <footer id="kontak">
+    <div class="container footer-content">
+      <div>
+        <h3>Arena Sporta</h3>
+        <p>Proyek UAS Pemrograman Web 1 — Sistem Informasi S-1, Universitas Pamulang Kampus Serang.</p>
+      </div>
+      <div>
+        <p><strong>Pengembang:</strong> Syahrul Fahmi Wijaya (NIM: 241091700031 | Absen: 31)</p>
+        <p>© 2026 Arena Sporta. Semua hak dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- External JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

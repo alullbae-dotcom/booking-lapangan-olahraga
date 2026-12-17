@@ -1,0 +1,46 @@
+[
+  {
+    "id": "LAP-01",
+    "nama": "Lapangan Futsal A (Vinyl)",
+    "jenis": "Futsal",
+    "hargaPerJam": 120000,
+    "fasilitas": ["Lantai Vinyl Standar FIFA", "Pencahayaan LED", "Papan Skor Digital", "Ruang Ganti & Shower", "Parkir Luas"],
+    "jadwalTersedia": ["08:00", "10:00", "13:00", "16:00", "19:00", "21:00"],
+    "status": "Tersedia",
+    "gambar": "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=800&q=80",
+    "deskripsi": "Lapangan futsal indoor dengan permukaan vinyl anti-slip, nyaman untuk pertandingan santai maupun turnamen."
+  },
+  {
+    "id": "LAP-02",
+    "nama": "Lapangan Bulu Tangkis 1 (Karpet)",
+    "jenis": "Bulu Tangkis",
+    "hargaPerJam": 65000,
+    "fasilitas": ["Karpet Standar BWF", "Net & Tiang Profesional", "Sirkulasi Udara Baik", "Tribun Penonton", "Kantin"],
+    "jadwalTersedia": ["07:00", "09:00", "14:00", "17:00", "19:00", "20:00"],
+    "status": "Tersedia",
+    "gambar": "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=80",
+    "deskripsi": "Lapangan badminton indoor dengan pencahayaan anti-silau dan karpet empuk untuk menjaga persendian."
+  },
+  {
+    "id": "LAP-03",
+    "nama": "Lapangan Basket Indoor",
+    "jenis": "Basket",
+    "hargaPerJam": 150000,
+    "fasilitas": ["Lantai Parket Kayu", "Ring Standar FIBA", "Shot Clock 24 Detik", "AC & Ventilasi", "Loker Barang"],
+    "jadwalTersedia": ["08:00", "11:00", "15:00", "18:00", "20:00"],
+    "status": "Tersedia",
+    "gambar": "https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&w=800&q=80",
+    "deskripsi": "Lapangan basket full-court indoor dengan ring hidrolik dan lantai parket berkualitas tinggi."
+  },
+  {
+    "id": "LAP-04",
+    "nama": "Lapangan Mini Soccer (Sintetis)",
+    "jenis": "Mini Soccer",
+    "hargaPerJam": 300000,
+    "fasilitas": ["Rumput Sintetis Grade A", "Lampu Sorot Stadion", "Bench Pemain", "Mushola & Toilet", "Free Air Mineral 1 Dus"],
+    "jadwalTersedia": ["07:00", "09:00", "16:00", "18:00", "20:00"],
+    "status": "Tersedia",
+    "gambar": "https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=800&q=80",
+    "deskripsi": "Lapangan mini soccer outdoor 7 vs 7 dengan rumput sintetis tebal dan sistem drainase cepat."
+  }
+]
