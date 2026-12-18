@@ -38,9 +38,9 @@ Tujuan pengembangan website ini adalah menerapkan konsep dasar hingga menengah P
 
 ---
 ## Tautan
-- Repository GitHub: `https://github.com/alullbae-dotcom/booking-lapangan-olahraga.git` *(https://github.com/alullbae-dotcom/booking-lapangan-olahraga.git)*
-- Website (GitHub Pages): `https://alullbae-dotcom.github.io/booking-lapangan-olahraga/` *(https://alullbae-dotcom.github.io/booking-lapangan-olahraga/)*
-- Video tutorial: `https://youtu.be/t3rcIv-LjX8` *(https://youtu.be/t3rcIv-LjX8)*
+- Repository GitHub: `` *(https://github.com/alullbae-dotcom/booking-lapangan-olahraga.git)*
+- Website (GitHub Pages): `` *(https://alullbae-dotcom.github.io/booking-lapangan-olahraga/)*
+- Video tutorial: `` *(https://youtu.be/t3rcIv-LjX8)*
 
 ## Struktur Folder Proyek
 ```text
