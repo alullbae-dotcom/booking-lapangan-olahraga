@@ -59,4 +59,9 @@ booking-lapangan-olahraga/
                             ### Tampilan Smartphone
                             ![Halaman Utama](images/screenshot-mobile.jpg)
 
+## Tautan
+- Repository GitHub: `https://github.com/alullbae-dotcom/booking-lapangan-olahraga.git`
+- Website (GitHub Pages): `[https://USERNAME.github.io/booking-ruang-meeting/](https://alullbae-dotcom.github.io/booking-lapangan-olahraga/)` 
+- Video tutorial: `https://youtu.be/t3rcIv-LjX8`
+
                             
