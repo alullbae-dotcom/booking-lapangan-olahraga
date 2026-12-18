@@ -37,6 +37,10 @@ Tujuan pengembangan website ini adalah menerapkan konsep dasar hingga menengah P
 * **AJAX** (`$.ajax()` untuk mengambil data dari file JSON)
 
 ---
+## Tautan
+- Repository GitHub: `https://github.com/alullbae-dotcom/booking-lapangan-olahraga.git` *(ganti dengan tautan Anda)*
+- Website (GitHub Pages): `https://alullbae-dotcom.github.io/booking-lapangan-olahraga/` *(ganti dengan tautan Anda)*
+- Video tutorial: `https://youtu.be/t3rcIv-LjX8` *(ganti dengan tautan Anda)*
 
 ## Struktur Folder Proyek
 ```text
@@ -58,10 +62,5 @@ booking-lapangan-olahraga/
 
                             ### Tampilan Smartphone
                             ![Halaman Utama](images/screenshot-mobile.jpg)
-
-## Tautan
-- Repository GitHub: `https://github.com/alullbae-dotcom/booking-lapangan-olahraga.git`
-- Website (GitHub Pages): `[https://USERNAME.github.io/booking-ruang-meeting/](https://alullbae-dotcom.github.io/booking-lapangan-olahraga/)` 
-- Video tutorial: `https://youtu.be/t3rcIv-LjX8`
 
                             
